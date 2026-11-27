@@ -1,0 +1,179 @@
+
+* {
+    box-sizing: border-box;
+} 
+
+:root {
+    --primary-color: #2563eb;
+    --background-color: #f8fafc;
+    --text-color: #1e293b;
+
+    --surface-color: #ffffff;
+    --border-color: #e2e8f0;
+    --muted-text-color: #64748b;
+
+    --border-radius: 8px;
+    --spacing: 16px;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.app-layout {
+    display: flex;
+    flex-direction: row;
+}
+
+aside {
+    flex: 0 0 15rem;
+    padding: var(--spacing);
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color : var(--text-color);
+    padding: var(--spacing);
+    border-radius: var(--border-radius);
+}
+
+nav a:hover {
+    background-color: #e8f0fe;
+}
+
+/* this class is mentioned in html file */
+.record_list {
+    display: flex;
+    list-style: none;
+    flex-direction: column;
+    gap: var(--spacing);
+    padding-left: 0;
+}
+
+/*this class is created in the js file when the list is created during the submit event*/
+.record_item {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    align-items: center;
+    border: 1px solid var(--border-color);
+    padding: var(--spacing);
+}
+
+/* this class is created in the js file in submit event*/
+.btn-delete {
+    background-color: red;
+    color: white;
+    border-radius: 4px;
+    border: none;
+}
+
+/*defining the appearance for each of the editing buttons inside each record */
+.list-modification {
+    display: flex;
+    gap: 10px;
+}
+
+/*defining styles for edit button*/
+.btn-edit {
+    background-color: orange;
+    color: white;
+    border-radius: 4px;
+    border: none;
+}
+
+.btn-add {
+    border: 1px solid #2563EB;
+    background-color: white;
+    color: #2563EB;
+    border-radius: 4px;
+}
+
+.btn-clear {
+    width : 100%;
+    display: block;
+    padding: 12px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.btn-clear:hover {
+    background-color: #b02a37;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: var(--spacing);
+}
+
+.card {
+    padding: var(--spacing);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--surface-color);
+}
+
+@media (max-width: 768px) {
+    aside {
+        display: none;
+        position: fixed;
+        top: 4rem;
+        left: 0;
+        width: 15rem;
+        height: calc(100vh - 4rem);
+        z-index: 1000;
+        background-color: white;
+        box-sizing: border-box;
+        overflow-y: auto;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    }
+
+    aside.show {
+        display: block;
+    }
+
+    #sidebarBackdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+        z-index: 999;
+    }
+
+    #sidebarBackdrop.show {
+        display: block;
+    }
+
+    body.menu-open{
+        overflow: hidden;
+    }
+}
+
+@media (min-width: 769px) {
+    #menuBtn {
+        display: none;
+    }
+}

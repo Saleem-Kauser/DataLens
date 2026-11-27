@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATA LENS</title>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css" >
+</head>
+<body>
+    <header>
+        <h1>DATA LENS</h1>
+        <button id="menuBtn" aria-expanded="false">Menu</button>
+        <button>Settings</button>
+    </header>
+
+    <div class="app-layout">
+        <aside id = "sidebar">
+            <nav>
+                <a href="#">Overview</a>
+                <a href="#">Datasets</a>
+                <a href="#">Data Profile</a>
+                <a href="#">Visualizations</a>
+                <a href="#">Findings</a>
+                <a href="#">Data Cleaning</a>
+                <a href="#">Settings</a>
+            </nav>
+        </aside>
+
+        <div id="sidebarBackdrop"></div>
+
+        <main>
+            <section>
+                <h2>Import Datasets</h2>
+                <input type="text" id = "name" placeholder="STUDENT NAME" required>
+                <input 
+                    type="number" 
+                    id="mark" 
+                    placeholder="STUDENT MARK" 
+                    min = "0" 
+                    max ="100" 
+                    step = "any" 
+                    required
+                >
+                <br> <br>
+                <input type="file" id="csvFile" accept=".csv">
+                <br>
+                <br>
+                <button id="submit" class="btn-add">ADD</button>
+                <br> <br>
+            </section>
+
+            <section>
+                <h2>Dataset Records</h2>
+                <button id="clear" class="btn-clear">CLEAR ALL RECORDS</button>
+                <p>RECORDS:</p>
+                <p id = "record_count"></p>
+                <div id = "data_report"></div>
+                <ul id = "records" class = "record_list"></ul>
+            </section>
+
+            <section>
+                <h2>Overview</h2>
+                <div class="dashboard">
+                    <div class="card">Total Rows</div>
+                    <div class="card">Total Columns</div>
+                    <div class="card">Missing Values</div>
+                    <div class="card">Duplicates</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
