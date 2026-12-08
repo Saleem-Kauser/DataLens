@@ -4,24 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DATA LENS</title>
-    <script src="script.js" defer></script>
+    <script type="module" src="js/main.js"></script>
     <link rel="stylesheet" href="style.css" >
 </head>
 <body>
+    
     <header>
-        <h1>DATA LENS</h1>
-        <button id="menuBtn" aria-expanded="false">Menu</button>
-        <button>Settings</button>
+        <h1 class="brand">
+            <img src="datalens-logo.png" alt="DataLens logo">
+        </h1>
+
+        <div class="header-actions">
+            <div class="active-dataset">
+                <span class="status-dot" aria-hidden="true"></span>
+                <label for="activeDatasetSelect">Active dataset:</label>
+                <select id="activeDatasetSelect">
+                    <option value="">No dataset selected</option>
+                </select>
+            </div>
+
+
+            <button id="menuBtn" class="icon-btn" type="button" aria-expanded="false" aria-label="Toggle Menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+
+        </div>
     </header>
+
 
     <div class="app-layout">
         <aside id = "sidebar">
             <nav>
-                <a href="#">Overview</a>
-                <a href="#">Datasets</a>
-                <a href="#">Data Profile</a>
+                <a href="#datasetsSection">Datasets</a>
+                <a href="#overviewSection">Overview</a>
+                <a href="#dataProfileSection">Data Profile</a>
                 <a href="#">Visualizations</a>
-                <a href="#">Findings</a>
+                <a href="#findingsSection">Findings</a>
                 <a href="#">Data Cleaning</a>
                 <a href="#">Settings</a>
             </nav>
@@ -30,44 +59,122 @@
         <div id="sidebarBackdrop"></div>
 
         <main>
-            <section>
-                <h2>Import Datasets</h2>
-                <input type="text" id = "name" placeholder="STUDENT NAME" required>
-                <input 
-                    type="number" 
-                    id="mark" 
-                    placeholder="STUDENT MARK" 
-                    min = "0" 
-                    max ="100" 
-                    step = "any" 
-                    required
-                >
-                <br> <br>
-                <input type="file" id="csvFile" accept=".csv">
-                <br>
-                <br>
-                <button id="submit" class="btn-add">ADD</button>
-                <br> <br>
+            
+            <section id="datasetsSection" class="app-view">
+
+                <div class="page-header">
+                    <div>
+                        <h2>Datasets</h2>
+                        <p>Import, manage, and explore your data.</p>
+                    </div>
+                </div>
+
+                <div class="dataset-workspace">
+
+                    <div class="import-panel">
+                        <h3>Import a dataset</h3>
+                        <p>Upload a CSV file to begin your investigation.</p>
+
+                        <div class="upload-area">
+                            <input type="file" id="csvFile" accept=".csv">
+                            <p>Supported format: CSV (up to 5 MB)</p>
+                        </div>
+                    </div>
+
+                    <div class="dataset-library">
+                        <div class="library-header">
+                            <h3>My Datasets</h3>
+                            <span id="datasetCount">0 datasets</span>
+                        </div>
+
+                        <ul id="datasetList"></ul>
+
+                        <button id="toggleDatasetListBtn" type="button">
+                            Show more
+                        </button>
+                    </div>
+
+                    <div class="dataset-preview-panel">
+                        <h3>Dataset Preview</h3>
+
+                        <div id="datasetPreview">
+                            <p>Select a dataset to preview its contents.</p>
+                        </div>
+                    </div>
+
+                </div>
+
             </section>
 
-            <section>
-                <h2>Dataset Records</h2>
-                <button id="clear" class="btn-clear">CLEAR ALL RECORDS</button>
-                <p>RECORDS:</p>
-                <p id = "record_count"></p>
-                <div id = "data_report"></div>
-                <ul id = "records" class = "record_list"></ul>
-            </section>
 
-            <section>
+            
+            <section id="overviewSection" class="app-view">
                 <h2>Overview</h2>
+
                 <div class="dashboard">
-                    <div class="card">Total Rows</div>
-                    <div class="card">Total Columns</div>
-                    <div class="card">Missing Values</div>
-                    <div class="card">Duplicates</div>
+
+                    <div class="card">
+                        <h3>Total Rows</h3>
+                        <p id="overviewTotalRows">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Total Columns</h3>
+                        <p id="overviewTotalColumns">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Missing Data</h3>
+                        <p id="overviewMissingPercentage">0%</p>
+                        <span id="overviewMissingDetails">0 missing values</span>
+                    </div>
+
+                    <div class="card">
+                        <h3>Duplicate Rows</h3>
+                        <p id="overviewDuplicateDetails">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Columns With Missing Data</h3>
+                        <p id="overviewColumnsWithMissing">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Active Dataset</h3>
+                        <p id="overviewDatasetName">No dataset selected</p>
+                        <span id="overviewDatasetMetadata">—</span>
+                    </div>
+
                 </div>
             </section>
+
+            <section id="dataProfileSection" class="app-view">
+                <h2>Data Profile</h2>
+
+                <div id="profileContent">
+                    
+                    <div id="datasetInfo">
+                        <p>Select a dataset to view its profile.</p>
+                    </div>
+
+                    <div id="columnProfiles">
+                        <!-- Individual column profiles will go here -->
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="findingsSection" class="app-view">
+                <h2>Findings</h2>
+
+                <div id="findingsSummary" class="findings-summary">
+                    <p>Select a dataset to discover findings.</p>
+                </div>
+
+                <div id="findingsList" class="findings-list">
+                </div>
+            </section>
+
         </main>
     </div>
 

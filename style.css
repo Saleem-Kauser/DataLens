@@ -1,25 +1,195 @@
-
-* {
-    box-sizing: border-box;
-} 
+/* ==========================================================================
+1. Design tokens & base
+   ========================================================================== */
 
 :root {
+    /* Color */
     --primary-color: #2563eb;
+    --primary-soft: #dbeafe;
+    --hover-color: #e8f0fe;
     --background-color: #f8fafc;
-    --text-color: #1e293b;
-
     --surface-color: #ffffff;
-    --border-color: #e2e8f0;
+    --row-hover-color: #f1f5f9;
+    --text-color: #1e293b;
     --muted-text-color: #64748b;
+    --border-color: #e2e8f0;
+    --border-strong: #cbd5e1;
 
+    /* Semantic Status Colors */
+    --success-color: #059669;
+    --success-soft: #d1fae5;
+    --warning-color: #d97706;
+    --warning-soft: #fef3c7;
+    --warning-border: #fde68a;
+
+    --danger-color: #b91c1c;
+    --danger-soft: #fee2e2;
+    --danger-border: #fecaca;
+    --danger-focus: #dc2626;
+
+    /* Data Type Badge Colors */
+    --purple-color: #7c3aed;
+    --purple-soft: #ede9fe;
+    --teal-color: #0d9488;
+    --teal-soft: #ccfbf1;
+
+    /* Darker text colors for text placed ON a soft background (contrast 4.5:1 or more) */
+    --primary-text: #1d4ed8;
+    --success-text: #047857;
+    --warning-text: #92400e;
+    --teal-text: #0f766e;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+    --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+
+    /* Shape & spacing */
     --border-radius: 8px;
+    --panel-radius: 14px;
     --spacing: 16px;
+
+    /* Layout */
+    --header-height: 4rem;
+    --sidebar-width: 15rem;
+    --panel-height: 340px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
+    margin: 0;
     background-color: var(--background-color);
     color: var(--text-color);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
 }
+
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================================================
+2. Header
+   ========================================================================== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--header-height);
+    padding: 12px var(--spacing);
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+}
+
+.brand {
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.brand img {
+    width: 155px;
+    height: auto;
+    display: block;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* Unified Pill Container */
+.active-dataset {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 12px;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.active-dataset:hover,
+.active-dataset:focus-within {
+    background-color: var(--hover-color);
+    border-color: var(--primary-color);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--success-color);
+    flex-shrink: 0;
+}
+
+.active-dataset label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted-text-color);
+    white-space: nowrap;
+}
+
+.active-dataset select {
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 150px;
+    text-overflow: ellipsis;
+    outline: none;
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-btn:hover {
+    background-color: var(--hover-color);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+
+/* ==========================================================================
+3. App layout
+   ========================================================================== */
 
 .app-layout {
     display: flex;
@@ -27,20 +197,41 @@ body {
 }
 
 aside {
-    flex: 0 0 15rem;
+    flex: 0 0 var(--sidebar-width);
     padding: var(--spacing);
+    position: sticky;
+    top: var(--header-height);
+    align-self: flex-start;
+    height: 100%;
+    overflow-y: auto;
 }
 
 main {
     flex: 1;
     min-width: 0;
+    padding: var(--spacing);
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+section {
+    margin-bottom: 24px;
 }
+
+.app-view {
+    display: none;
+    max-width: 1200px;   /* every section shares the same maximum width */
+}
+
+.app-view.active {
+    display: block;
+}
+
+
+/* ==========================================================================
+4. Navigation
+   ========================================================================== */
 
 nav {
     display: flex;
@@ -49,106 +240,780 @@ nav {
 }
 
 nav a {
-    text-decoration: none;
-    color : var(--text-color);
     padding: var(--spacing);
     border-radius: var(--border-radius);
+    color: var(--text-color);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
 }
 
 nav a:hover {
-    background-color: #e8f0fe;
+    background-color: var(--hover-color);
 }
 
-/* this class is mentioned in html file */
-.record_list {
+nav a.active {
+    background-color: var(--primary-soft);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+5. Page header (used by every section)
+   ========================================================================== */
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h2 {
+    margin-top: 0;
+    margin-bottom: 6px;
+}
+
+.page-header p {
+    margin: 0;
+    color: var(--muted-text-color);
+}
+
+
+/* ==========================================================================
+5b. Empty state (one look for every "nothing selected yet" message)
+   ========================================================================== */
+
+.empty-state {
+    margin: 0;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted-text-color);
+    background-color: var(--surface-color);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--panel-radius);
+}
+
+
+/* ==========================================================================
+6. Datasets workspace
+   ========================================================================== */
+
+.dataset-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas:
+        "import  library"
+        "preview preview";
+    gap: 20px;
+    align-items: stretch;
+}
+
+.import-panel,
+.dataset-library,
+.dataset-preview-panel {
+    min-width: 0;
+    padding: 20px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.import-panel,
+.dataset-library {
+    height: var(--panel-height);
+}
+
+.import-panel {
+    grid-area: import;
+}
+
+.dataset-library {
+    grid-area: library;
     display: flex;
-    list-style: none;
     flex-direction: column;
-    gap: var(--spacing);
-    padding-left: 0;
 }
 
-/*this class is created in the js file when the list is created during the submit event*/
-.record_item {
+.dataset-preview-panel {
+    grid-area: preview;
+    overflow-x: auto;
+}
+
+.import-panel h3,
+.dataset-library h3,
+.dataset-preview-panel h3 {
+    margin-top: 0;
+}
+
+.import-panel p {
+    color: var(--muted-text-color);
+}
+
+
+/* Upload area */
+
+.upload-area {
+    margin-top: 16px;
+    padding: 24px;
+    border: 2px dashed var(--border-color);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.upload-area input {
+    max-width: 100%;
+}
+
+.upload-area p {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+}
+
+
+/* Library header */
+
+.library-header {
     display: flex;
     justify-content: space-between;
-    background-color: var(--surface-color);
-    border-radius: var(--border-radius);
     align-items: center;
-    border: 1px solid var(--border-color);
-    padding: var(--spacing);
+    gap: 12px;
+    flex-shrink: 0;
 }
 
-/* this class is created in the js file in submit event*/
-.btn-delete {
-    background-color: red;
-    color: white;
-    border-radius: 4px;
-    border: none;
+#datasetCount {
+    color: var(--muted-text-color);
+    font-size: 0.85rem;
 }
 
-/*defining the appearance for each of the editing buttons inside each record */
-.list-modification {
+
+/* ==========================================================================
+7. Dataset list
+   ========================================================================== */
+
+#datasetList {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     display: flex;
-    gap: 10px;
+    flex-direction: column;
+    gap: var(--spacing);
+    overflow-y: auto;
 }
 
-/*defining styles for edit button*/
-.btn-edit {
-    background-color: orange;
-    color: white;
-    border-radius: 4px;
-    border: none;
-}
-
-.btn-add {
-    border: 1px solid #2563EB;
-    background-color: white;
-    color: #2563EB;
-    border-radius: 4px;
-}
-
-.btn-clear {
-    width : 100%;
-    display: block;
-    padding: 12px;
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 6px;
+.dataset-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing);
+    padding: var(--spacing);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: background-color 0.2s ease;
 }
-.btn-clear:hover {
-    background-color: #b02a37;
+
+.dataset-item:hover {
+    background-color: var(--hover-color);
+}
+
+/* Declared after :hover so a selected item keeps its highlight */
+.dataset-item.selected {
+    background-color: var(--primary-soft);
+    border-color: var(--primary-color);
+}
+
+.dataset-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.dataset-metadata {
+    color: var(--muted-text-color);
+    font-size: 13px;
+}
+
+.delete-btn {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    background-color: var(--danger-soft);
+    color: var(--danger-color);
+    border: 1px solid var(--danger-border);
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: var(--danger-border);
+}
+
+.delete-btn:focus-visible {
+    outline-color: var(--danger-focus);
+}
+
+/* "Show more" toggle is mobile-only (see responsive section) */
+#toggleDatasetListBtn {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px 12px;
+
+    background-color: var(--background-color);
+    color: var(--primary-text);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+#toggleDatasetListBtn:hover {
+    background-color: var(--primary-soft);
+    border-color: var(--primary-color);
+}
+
+
+/* ==========================================================================
+8. Dataset preview table
+   ========================================================================== */
+
+#datasetPreview {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+#datasetPreview table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--surface-color);
+}
+
+#datasetPreview th,
+#datasetPreview td {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    white-space: nowrap;
+}
+
+#datasetPreview th {
+    background-color: var(--hover-color);
+    font-weight: 600;
+}
+
+#datasetPreview tbody tr:hover {
+    background-color: var(--row-hover-color);
+}
+
+
+/* ==========================================================================
+9. Shared Card Surface & Overview Dashboard
+   ========================================================================== */
+
+.card {
+    position: relative;
+    padding: 20px 24px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Subtle top accent bar on hover */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary-color);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+}
+
+.card:hover::before {
+    opacity: 1;
 }
 
 .dashboard {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+/* HERO CARD: Active Dataset banner at the top of Overview */
+.dashboard .card:has(#overviewDatasetName) {
+    order: -1;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--surface-color) 65%, var(--primary-soft) 100%);
+    border-left: 4px solid var(--primary-color);
+}
+
+.dashboard .card:has(#overviewDatasetName) h3 {
+    width: 100%;
+    margin-bottom: -4px;
+}
+
+#overviewDatasetName {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    word-break: break-word;
+    margin-right: auto;
+}
+
+.dashboard .card:has(#overviewDatasetName) span {
+    background-color: var(--surface-color);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    font-weight: 500;
+}
+
+/* Scoped Overview KPI Typography */
+.dashboard .card h3 {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-text-color);
+}
+
+.dashboard .card p {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard .card span {
+    font-size: 0.8rem;
+    color: var(--muted-text-color);
+}
+
+/* Overview Health Status States (warning and success now look alike) */
+.dashboard .card.status-warning p {
+    color: var(--warning-color);
+}
+
+.dashboard .card.status-warning span {
+    color: var(--warning-text);
+    background-color: var(--warning-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+    width: fit-content;
+    font-weight: 600;
+}
+
+.dashboard .card.status-success p {
+    color: var(--success-color);
+}
+
+.dashboard .card.status-success span {
+    color: var(--success-text);
+    background-color: var(--success-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+    width: fit-content;
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+10. Data Profile Section
+   ========================================================================== */
+
+#datasetInfo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+}
+
+/* When nothing is selected, drop the banner look and show the shared empty state */
+#datasetInfo:has(.empty-state) {
+    display: block;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* Dataset filename: pushes the row/col pills to the right */
+#datasetInfo > h3 {
+    margin: 0;
+    margin-right: auto;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+#datasetInfo > p:not(:first-child),
+#datasetInfo > span {
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted-text-color);
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+
+#columnProfiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.column-card {
+    gap: 14px;
+}
+
+/* Column Card Header: Name + Type Pill */
+.column-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.column-card-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-color);
+    word-break: break-word;
+}
+
+/* Data Type Pill Badges */
+.type-badge {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 999px;
+    white-space: nowrap;
+    background-color: var(--row-hover-color);
+    color: var(--muted-text-color);
+}
+
+.type-badge.type-number  { background-color: var(--primary-soft); color: var(--primary-text); }
+.type-badge.type-text    { background-color: var(--purple-soft);  color: var(--purple-color); }
+.type-badge.type-date    { background-color: var(--teal-soft);    color: var(--teal-text); }
+.type-badge.type-boolean { background-color: var(--warning-soft); color: var(--warning-text); }
+.type-badge.type-empty   { background-color: var(--danger-soft);  color: var(--danger-color); }
+
+/* Core Health Strip (Missing & Unique side-by-side) */
+.column-health-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Inner Statistics Bento Grid */
+.column-statistics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 10px;
+    margin-top: 2px;
+}
+
+/* Micro Stat Cell */
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.stat-box.stat-wide {
+    grid-column: 1 / -1;
+}
+
+.stat-box.stat-warning {
+    background-color: var(--warning-soft);
+    border-color: var(--warning-border);
+}
+
+.stat-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-text-color);
+}
+
+.stat-box.stat-warning .stat-label,
+.stat-box.stat-warning .stat-value {
+    color: var(--warning-text);
+}
+
+.stat-value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-color);
+    font-variant-numeric: tabular-nums;
+    word-break: break-word;
+}
+
+
+/* ==========================================================================
+10b. Findings Section
+   Uses the same tokens as every other section. Each severity only sets three
+   variables (--finding-color, --finding-soft, --finding-text).
+   ========================================================================== */
+
+.findings-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: var(--spacing);
+}
+
+/* Same look as nav a.active and .dataset-item.selected */
+.filter-chip {
+    padding: 6px 14px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-chip:hover {
+    background-color: var(--hover-color);
+    border-color: var(--primary-color);
+}
+
+/* Declared after :hover so the selected chip keeps its highlight */
+.filter-chip.active {
+    background-color: var(--primary-soft);
+    border-color: var(--primary-color);
+    color: var(--primary-text);
+    font-weight: 600;
+}
+
+.findings-success {
+    margin: 0;
+    padding: 16px 20px;
+    background-color: var(--success-soft);
+    color: var(--success-text);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--success-color);
+    border-radius: var(--panel-radius);
+    font-weight: 600;
+}
+
+.findings-list {
+    display: flex;
+    flex-direction: column;
     gap: var(--spacing);
 }
 
-.card {
-    padding: var(--spacing);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
+.finding {
+    --finding-color: var(--muted-text-color);   /* left border */
+    --finding-soft: var(--row-hover-color);     /* badge background */
+    --finding-text: var(--muted-text-color);    /* badge text */
+
+    padding: 16px 20px;
     background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--finding-color);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--shadow-sm);
 }
 
+.finding-critical {
+    --finding-color: var(--danger-color);
+    --finding-soft: var(--danger-soft);
+    --finding-text: var(--danger-color);
+}
+
+.finding-warning {
+    --finding-color: var(--warning-color);
+    --finding-soft: var(--warning-soft);
+    --finding-text: var(--warning-text);
+}
+
+.finding-info {
+    --finding-color: var(--primary-color);
+    --finding-soft: var(--primary-soft);
+    --finding-text: var(--primary-text);
+}
+
+.finding-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+/* Same recipe as .type-badge: soft background, strong text, pill shape */
+.finding-badge {
+    padding: 4px 10px;
+    background-color: var(--finding-soft);
+    color: var(--finding-text);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.finding-column {
+    padding: 4px 10px;
+    background-color: var(--background-color);
+    color: var(--muted-text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.finding-title {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.finding-description {
+    margin: 0 0 10px;
+}
+
+/* Looks like a .stat-box, so evidence reads as "data" */
+.finding-evidence {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    background-color: var(--background-color);
+    color: var(--muted-text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+.finding-suggestion {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+
+/* ==========================================================================
+11. Mobile sidebar backdrop (hidden by default)
+   ========================================================================== */
+
+#sidebarBackdrop {
+    display: none;
+}
+
+
+/* ==========================================================================
+12. Responsive
+   ========================================================================== */
+
+/* Desktop: the hamburger button is not needed */
+@media (min-width: 769px) {
+    #menuBtn {
+        display: none;
+    }
+}
+
+/* Mobile and tablet */
 @media (max-width: 768px) {
+
+    header {
+        width: 100%;
+        gap: 8px;
+        padding: 8px 10px;
+    }
+
+    .brand img {
+        width: 130px;
+        max-width: 100%;
+    }
+
+    .header-actions {
+        gap: 6px;
+        min-width: 0;
+    }
+
+    #activeDatasetSelect {
+        width: 90px;
+        max-width: 90px;
+    }
+
+    .app-layout {
+        height: calc(100vh - var(--header-height));
+    }
+
+    /* Off-canvas sidebar */
     aside {
         display: none;
         position: fixed;
-        top: 4rem;
+        top: var(--header-height);
         left: 0;
-        width: 15rem;
-        height: calc(100vh - 4rem);
         z-index: 1000;
-        background-color: white;
-        box-sizing: border-box;
-        overflow-y: auto;
+        width: var(--sidebar-width);
+        height: calc(100vh - var(--header-height));
+        height: calc(100dvh - var(--header-height));
+        background-color: var(--surface-color);
         box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+        overflow-y: auto;
     }
 
     aside.show {
@@ -156,24 +1021,75 @@ nav a:hover {
     }
 
     #sidebarBackdrop {
-        display: none;
         position: fixed;
         inset: 0;
-        background-color: rgba(0, 0, 0, 0.4);
         z-index: 999;
+        background-color: rgba(0, 0, 0, 0.4);
     }
 
     #sidebarBackdrop.show {
         display: block;
     }
 
-    body.menu-open{
+    body.menu-open {
         overflow: hidden;
+    }
+
+    /* Stack the datasets workspace */
+    .dataset-workspace {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "import"
+            "library"
+            "preview";
+    }
+
+    .import-panel,
+    .dataset-library {
+        height: auto;
+    }
+
+    /* Collapse the dataset list to three items, with a toggle to expand */
+    #datasetList:not(.expanded) .dataset-item:nth-child(n+4) {
+        display: none;
+    }
+
+    #datasetList.expanded {
+        max-height: 220px;
+    }
+
+    #toggleDatasetListBtn:not([hidden]) {
+        display: block;
     }
 }
 
-@media (min-width: 769px) {
-    #menuBtn {
+/* Mobile polish: hide the "Active dataset:" label on small phones */
+@media (max-width: 540px) {
+    header {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .brand img {
+        width: 105px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .active-dataset {
+        padding: 0 6px;
+        gap: 4px;
+    }
+
+    .active-dataset label {
         display: none;
+    }
+
+    .active-dataset select {
+        width: 78px;
+        max-width: 78px;
+        font-size: 0.8rem;
     }
 }
