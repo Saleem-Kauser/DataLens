@@ -1,5 +1,6 @@
+// stats.js
 // Small helper functions for statistics, dates and missing values.
-
+// Pure logic: no "document", no imports needed.
 
 export function medianFind(sortedValues) {
 
@@ -136,4 +137,34 @@ export function isMissingValue(value) {
     return value === undefined ||
         value === null ||
         missingMarkers.includes(String(value).trim().toUpperCase());
+}
+
+// Returns { Q1, Q3, IQR, lowerBound, upperBound } for a SORTED array of numbers,
+// or null when there are fewer than 4 values. Same rule profiler.js uses for outliers.
+export function getOutlierBounds(sortedValues) {
+
+    if (sortedValues.length < 4) {
+        return null;
+    }
+
+    const medianObj = medianFind(sortedValues);
+    const mid = medianObj.mid;
+
+    const lowerHalf = medianObj.size === "odd"
+        ? sortedValues.slice(0, mid)
+        : sortedValues.slice(0, mid + 1);
+
+    const upperHalf = sortedValues.slice(mid + 1);
+
+    const Q1 = medianFind(lowerHalf).median;
+    const Q3 = medianFind(upperHalf).median;
+    const IQR = Q3 - Q1;
+
+    return {
+        Q1,
+        Q3,
+        IQR,
+        lowerBound: Q1 - 1.5 * IQR,
+        upperBound: Q3 + 1.5 * IQR
+    };
 }

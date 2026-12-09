@@ -1,5 +1,5 @@
 // dom.js
-// Every document.getElementById(...) lives here.
+// Every document.getElementById(...) lives here, once.
 // Other files import the elements they need.
 
 // Datasets view
@@ -35,3 +35,20 @@ export const sidebar = document.getElementById("sidebar");
 export const sidebarBackdrop = document.getElementById("sidebarBackdrop");
 export const appViews = document.querySelectorAll(".app-view");
 export const navLinks = document.querySelectorAll("nav a");
+
+// Data Cleaning view
+export const cleaningEmpty = document.getElementById("cleaningEmpty");
+export const cleaningContent = document.getElementById("cleaningContent");
+export const cleaningStatus = document.getElementById("cleaningStatus");
+export const cleaningTableWrap = document.getElementById("cleaningTableWrap");
+export const cleaningPagination = document.getElementById("cleaningPagination");
+export const addRowBtn = document.getElementById("addRowBtn");
+export const addColumnBtn = document.getElementById("addColumnBtn");
+export const deleteSelectedBtn = document.getElementById("deleteSelectedBtn");
+export const undoBtn = document.getElementById("undoBtn");
+export const redoBtn = document.getElementById("redoBtn");
+export const exportCsvBtn = document.getElementById("exportCsvBtn");
+export const exportPdfBtn = document.getElementById("exportPdfBtn");
+export const cleanupOperations = document.getElementById("cleanupOperations");
+export const cleanupForm = document.getElementById("cleanupForm");
+export const cleanupHistory = document.getElementById("cleanupHistory");

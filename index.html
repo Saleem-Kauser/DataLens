@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css" >
 </head>
 <body>
-    
+
     <header>
         <h1 class="brand">
             <img src="datalens-logo.png" alt="DataLens logo">
@@ -44,14 +44,14 @@
 
 
     <div class="app-layout">
-        <aside id = "sidebar">
+        <aside id="sidebar">
             <nav>
                 <a href="#datasetsSection">Datasets</a>
                 <a href="#overviewSection">Overview</a>
                 <a href="#dataProfileSection">Data Profile</a>
                 <a href="#">Visualizations</a>
                 <a href="#findingsSection">Findings</a>
-                <a href="#">Data Cleaning</a>
+                <a href="#cleaningSection">Data Cleaning</a>
                 <a href="#">Settings</a>
             </nav>
         </aside>
@@ -59,7 +59,7 @@
         <div id="sidebarBackdrop"></div>
 
         <main>
-            
+
             <section id="datasetsSection" class="app-view">
 
                 <div class="page-header">
@@ -107,9 +107,12 @@
             </section>
 
 
-            
             <section id="overviewSection" class="app-view">
-                <h2>Overview</h2>
+
+                <div class="page-header">
+                    <h2>Overview</h2>
+                    <p>A quick health check of the active dataset.</p>
+                </div>
 
                 <div class="dashboard">
 
@@ -149,10 +152,14 @@
             </section>
 
             <section id="dataProfileSection" class="app-view">
-                <h2>Data Profile</h2>
+
+                <div class="page-header">
+                    <h2>Data Profile</h2>
+                    <p>Statistics for every column in the active dataset.</p>
+                </div>
 
                 <div id="profileContent">
-                    
+
                     <div id="datasetInfo">
                         <p>Select a dataset to view its profile.</p>
                     </div>
@@ -165,13 +172,74 @@
             </section>
 
             <section id="findingsSection" class="app-view">
-                <h2>Findings</h2>
+
+                <div class="page-header">
+                    <h2>Findings</h2>
+                    <p>Problems detected in the active dataset, most serious first.</p>
+                </div>
 
                 <div id="findingsSummary" class="findings-summary">
                     <p>Select a dataset to discover findings.</p>
                 </div>
 
                 <div id="findingsList" class="findings-list">
+                </div>
+            </section>
+
+            <section id="cleaningSection" class="app-view">
+
+                <div class="page-header cleaning-header">
+                    <div>
+                        <h2>Data Cleaning</h2>
+                        <p>Edit a copy of your data. The original is never changed.</p>
+                    </div>
+
+                    <div class="export-actions">
+                        <button id="exportCsvBtn" class="btn btn-primary" type="button" disabled>Export CSV</button>
+                        <button id="exportPdfBtn" class="btn" type="button" disabled>Export PDF</button>
+                    </div>
+                </div>
+
+                <p id="cleaningEmpty" class="empty-state">Select a dataset in the Datasets section to start cleaning it.</p>
+
+                <div id="cleaningContent" hidden>
+
+                    <div id="cleaningStatus" class="cleaning-status"></div>
+
+                    <div class="cleaning-workspace">
+
+                        <div class="cleaning-main">
+
+                            <div class="cleaning-toolbar">
+                                <button id="addRowBtn" class="btn" type="button">Add row</button>
+                                <button id="addColumnBtn" class="btn" type="button">Add column</button>
+                                <button id="deleteSelectedBtn" class="btn btn-danger" type="button" disabled>Delete selected</button>
+                                <span class="toolbar-divider" aria-hidden="true"></span>
+                                <button id="undoBtn" class="btn" type="button" disabled>Undo</button>
+                                <button id="redoBtn" class="btn" type="button" disabled>Redo</button>
+                            </div>
+
+                            <div id="cleaningTableWrap" class="cleaning-table-wrap"></div>
+
+                            <div class="cleaning-legend">
+                                <span><i class="legend-swatch swatch-changed"></i>Edited</span>
+                                <span><i class="legend-swatch swatch-new"></i>New</span>
+                                <span><i class="legend-swatch swatch-missing"></i>Missing</span>
+                            </div>
+
+                            <div id="cleaningPagination" class="cleaning-pagination"></div>
+                        </div>
+
+                        <div class="cleanup-panel">
+                            <h3>Clean up</h3>
+                            <div id="cleanupOperations" class="op-list"></div>
+                            <div id="cleanupForm" class="cleanup-form" hidden></div>
+
+                            <h3 class="history-title">Changes</h3>
+                            <ul id="cleanupHistory" class="history-list"></ul>
+                        </div>
+
+                    </div>
                 </div>
             </section>
 

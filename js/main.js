@@ -6,11 +6,13 @@ import { initNavigation } from "./ui/navigation.js";
 import { initDatasetList, renderDatasets } from "./ui/datasets.js";
 import { renderSelectedDataset } from "./ui/workspace.js";
 import { initImporter } from "./importer.js";
+import { initCleaning } from "./ui/cleaning.js";
 
 // 1. Attach event listeners (once)
 initNavigation();
 initDatasetList();
 initImporter();
+initCleaning();
 
 // 2. Draw what's already saved in the browser
 renderDatasets();

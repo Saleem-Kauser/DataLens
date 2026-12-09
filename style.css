@@ -1093,3 +1093,480 @@ nav a.active {
         font-size: 0.8rem;
     }
 }
+
+
+/* ==========================================================================
+13. Data Cleaning
+   ========================================================================== */
+
+/* Makes the "hidden" attribute always win, even over display: flex / grid */
+[hidden] {
+    display: none !important;
+}
+
+/* ----- Shared buttons ----- */
+
+.btn {
+    padding: 8px 14px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+    background-color: var(--hover-color);
+    border-color: var(--primary-color);
+    color: var(--primary-text);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--primary-text);
+    border-color: var(--primary-text);
+    color: #ffffff;
+}
+
+.btn-danger {
+    background-color: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger-color);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: var(--danger-border);
+    border-color: var(--danger-border);
+    color: var(--danger-color);
+}
+
+/* ----- Header and status line ----- */
+
+.cleaning-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.export-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.cleaning-status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: var(--spacing);
+    padding: 12px 16px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.status-name {
+    margin-right: auto;
+    overflow-wrap: anywhere;
+}
+
+.status-pill {
+    padding: 6px 12px;
+    background-color: var(--background-color);
+    color: var(--muted-text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ----- Layout: table on the left, clean-up panel on the right ----- */
+
+.cleaning-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 20px;
+    align-items: start;
+}
+
+.cleaning-main,
+.cleanup-panel {
+    min-width: 0;
+    padding: 16px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--panel-radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.cleanup-panel h3 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+}
+
+.cleaning-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 24px;
+    margin: 0 4px;
+    background-color: var(--border-color);
+}
+
+/* ----- The editable table ----- */
+
+.cleaning-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.cleaning-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.cleaning-table th,
+.cleaning-table td {
+    padding: 0;
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.cleaning-table th {
+    background-color: var(--hover-color);
+    text-align: left;
+}
+
+.cleaning-table .cell-select {
+    width: 40px;
+    text-align: center;
+}
+
+.cleaning-table .row-number {
+    padding: 8px 10px;
+    background-color: var(--background-color);
+    color: var(--muted-text-color);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.cleaning-table input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.header-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+}
+
+.header-input,
+.cell-input {
+    width: 100%;
+    min-width: 110px;
+    padding: 8px 10px;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font: inherit;
+}
+
+.header-input {
+    min-width: 90px;
+    font-weight: 700;
+}
+
+.header-input:focus,
+.cell-input:focus {
+    background-color: var(--surface-color);
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+}
+
+.cleaning-table tbody tr:hover td {
+    background-color: var(--row-hover-color);
+}
+
+.cleaning-table td.cell-missing {
+    background-image: repeating-linear-gradient(
+        45deg, transparent 0 6px, rgba(100, 116, 139, 0.1) 6px 12px
+    );
+}
+
+.cleaning-table td.cell-changed,
+.cleaning-table tbody tr:hover td.cell-changed {
+    background-color: var(--warning-soft);
+}
+
+.cleaning-table td.cell-new,
+.cleaning-table tbody tr:hover td.cell-new {
+    background-color: var(--primary-soft);
+}
+
+.cleaning-table th.col-new {
+    background-color: var(--primary-soft);
+}
+
+.cleaning-table th.col-selected {
+    background-color: var(--danger-soft);
+}
+
+.cleaning-table tr.row-selected td:not(.cell-changed):not(.cell-new) {
+    background-color: var(--danger-soft);
+}
+
+.cleaning-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 10px;
+    color: var(--muted-text-color);
+    font-size: 0.8rem;
+}
+
+.cleaning-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+}
+
+.swatch-changed { background-color: var(--warning-soft); }
+.swatch-new { background-color: var(--primary-soft); }
+.swatch-missing {
+    background-image: repeating-linear-gradient(
+        45deg, transparent 0 3px, rgba(100, 116, 139, 0.35) 3px 6px
+    );
+}
+
+.cleaning-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+    color: var(--muted-text-color);
+    font-size: 0.85rem;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ----- Clean-up panel ----- */
+
+.op-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.op-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.op-btn:hover:not(:disabled) {
+    background-color: var(--hover-color);
+    border-color: var(--primary-color);
+}
+
+/* Declared after :hover so the open operation keeps its highlight */
+.op-btn.active {
+    background-color: var(--primary-soft);
+    border-color: var(--primary-color);
+    color: var(--primary-text);
+    font-weight: 600;
+}
+
+.op-btn:disabled {
+    cursor: not-allowed;
+    color: var(--muted-text-color);
+}
+
+.op-count {
+    min-width: 26px;
+    padding: 2px 8px;
+    background-color: var(--warning-soft);
+    color: var(--warning-text);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.op-count.op-zero {
+    background-color: var(--success-soft);
+    color: var(--success-text);
+}
+
+.cleanup-form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.form-title {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+}
+
+.form-help {
+    margin: 0 0 12px;
+    color: var(--muted-text-color);
+    font-size: 0.85rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.field label,
+.field-label {
+    color: var(--muted-text-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.field input[type="text"],
+.field select {
+    width: 100%;
+    padding: 8px 10px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 160px;
+    padding: 8px 10px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.check-list-plain {
+    max-height: none;
+    margin-bottom: 12px;
+    border: 0;
+    padding: 0;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.preview {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.history-title {
+    margin-top: 24px !important;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.history-list li {
+    padding-left: 10px;
+    border-left: 3px solid var(--primary-soft);
+    overflow-wrap: anywhere;
+}
+
+.history-list li.history-empty {
+    border-left-color: var(--border-color);
+    color: var(--muted-text-color);
+}
+
+@media (max-width: 960px) {
+
+    .cleaning-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
