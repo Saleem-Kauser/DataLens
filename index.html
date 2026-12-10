@@ -49,7 +49,7 @@
                 <a href="#datasetsSection">Datasets</a>
                 <a href="#overviewSection">Overview</a>
                 <a href="#dataProfileSection">Data Profile</a>
-                <a href="#">Visualizations</a>
+                <a href="#visualizationsSection">Visualizations</a>
                 <a href="#findingsSection">Findings</a>
                 <a href="#cleaningSection">Data Cleaning</a>
                 <a href="#">Settings</a>
@@ -240,6 +240,68 @@
                         </div>
 
                     </div>
+                </div>
+            </section>
+
+            <section id="visualizationsSection" class="app-view">
+
+                <div class="page-header cleaning-header">
+                    <div>
+                        <h2>Visualizations</h2>
+                        <p>Explore distributions, comparisons, and trends in your active dataset.</p>
+                    </div>
+
+                    <div class="export-actions">
+                        <button id="resetChartsBtn" class="btn" type="button" disabled>Reset Charts</button>
+                        <button id="exportChartsPdfBtn" class="btn btn-primary" type="button" disabled>Export PDF</button>
+                    </div>
+                </div>
+
+                <p id="vizEmpty" class="empty-state">Select a dataset to generate visualizations.</p>
+
+                <div id="vizContent" hidden>
+
+                    <div id="vizStatus" class="cleaning-status"></div>
+
+                    <div class="viz-builder card">
+                        <h3>Create Custom Chart</h3>
+                        <div class="viz-builder-controls">
+                            <div class="field">
+                                <label for="vizChartType">Chart Type</label>
+                                <select id="vizChartType">
+                                    <option value="bar">Bar Chart</option>
+                                    <option value="line">Line Chart</option>
+                                    <option value="doughnut">Doughnut Chart</option>
+                                    <option value="scatter">Scatter Plot</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="vizXAxis">X-Axis (Category / Horizontal)</label>
+                                <select id="vizXAxis"></select>
+                            </div>
+
+                            <div class="field">
+                                <label for="vizAgg">Measure</label>
+                                <select id="vizAgg">
+                                    <option value="count">Count of Rows</option>
+                                    <option value="sum">Sum of Y-Axis</option>
+                                    <option value="avg">Average of Y-Axis</option>
+                                    <option value="raw">Raw Values (Scatter)</option>
+                                </select>
+                            </div>
+
+                            <div class="field" id="vizYAxisField">
+                                <label for="vizYAxis">Y-Axis (Numeric)</label>
+                                <select id="vizYAxis"></select>
+                            </div>
+
+                            <button id="addChartBtn" class="btn btn-primary" type="button">Add Chart</button>
+                        </div>
+                    </div>
+
+                    <div id="vizGrid" class="viz-grid"></div>
+
                 </div>
             </section>
 

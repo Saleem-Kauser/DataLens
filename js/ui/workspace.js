@@ -11,6 +11,7 @@ import { renderDataProfile } from "./profile.js";
 import { renderOverview, resetOverview } from "./overview.js";
 import { renderFindings, resetFindings } from "./findings.js";
 import { renderCleaning, clearCleaningView } from "./cleaning.js";
+import { renderVisualization, clearVisualizationView } from "./visualization.js";
 
 export function renderSelectedDataset() {
 
@@ -30,6 +31,7 @@ export function renderSelectedDataset() {
         resetOverview();
         resetFindings();
         clearCleaningView();
+        clearVisualizationView();
         return;
     }
 
@@ -41,4 +43,5 @@ export function renderSelectedDataset() {
     renderOverview(profile, dataset);
     renderFindings(profile);
     renderCleaning(dataset);
+    renderVisualization(dataset);
 }

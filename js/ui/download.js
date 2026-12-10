@@ -144,3 +144,110 @@ export async function downloadPDF(dataset, { name, changes }) {
 
     doc.save(`${baseName(name)}-cleaned.pdf`);
 }
+
+export async function downloadChartsPDF(canvases, { name, rowCount, columnCount, changes }) {
+
+    if (canvases.length === 0) {
+        alert("There are no charts to export.");
+        return;
+    }
+
+    await ensurePdfLibraries();
+
+    const { jsPDF } = window.jspdf;
+
+    const doc = new jsPDF({
+        orientation: "portrait",
+        unit: "pt",
+        format: "a4"
+    });
+
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const margin = 40;
+    const usableWidth = pageWidth - margin * 2;
+
+    // Document header
+    doc.setFontSize(16);
+    doc.setTextColor(30, 41, 59);
+    doc.text(`Visualizations: ${name}`, margin, 44);
+
+    doc.setFontSize(10);
+    doc.setTextColor(100, 116, 139);
+    const sourceText = changes > 0 ? `${plural(changes, "change")} applied` : "Original data";
+    doc.text(
+        `${plural(rowCount, "row")} × ${plural(columnCount, "column")}  ·  ` +
+        `${plural(canvases.length, "diagram")}  ·  ${sourceText}  ·  ${new Date().toLocaleDateString()}`,
+        margin,
+        62
+    );
+
+    let cursorY = 86;
+
+    canvases.forEach((canvas, index) => {
+
+        const title = canvas.dataset.chartTitle || `Chart ${index + 1}`;
+        const subtitle = canvas.dataset.chartSubtitle || "";
+
+        // Keep the exact aspect ratio of the rendered canvas, capped at 230pt tall
+        const ratio = canvas.height / canvas.width;
+        let imgWidth = usableWidth;
+        let imgHeight = imgWidth * ratio;
+
+        if (imgHeight > 230) {
+            imgHeight = 230;
+            imgWidth = imgHeight / ratio;
+        }
+
+        const blockHeight = 36 + imgHeight + 24;
+
+        // Start a new page if this diagram won't fit
+        if (cursorY + blockHeight > pageHeight - 40) {
+            doc.addPage();
+            cursorY = 44;
+        }
+
+        // Chart title & subtitle
+        doc.setFontSize(12);
+        doc.setTextColor(30, 41, 59);
+        doc.text(title, margin, cursorY);
+
+        if (subtitle) {
+            doc.setFontSize(9);
+            doc.setTextColor(100, 116, 139);
+            doc.text(subtitle, margin, cursorY + 14);
+        }
+
+        // Convert canvas to PNG and draw onto the PDF
+        const imgData = canvas.toDataURL("image/png", 1.0);
+        const imgX = margin + (usableWidth - imgWidth) / 2;
+
+        doc.addImage(
+            imgData,
+            "PNG",
+            imgX,
+            cursorY + 24,
+            imgWidth,
+            imgHeight,
+            `chart-${index}`
+        );
+
+        // Subtle border around each diagram
+        doc.setDrawColor(226, 232, 240);
+        doc.rect(imgX, cursorY + 24, imgWidth, imgHeight);
+
+        cursorY += blockHeight;
+    });
+
+    // Footer page numbers
+    const pages = doc.getNumberOfPages();
+
+    for (let page = 1; page <= pages; page++) {
+        doc.setPage(page);
+        doc.setFontSize(8);
+        doc.setTextColor(100, 116, 139);
+        doc.text(`Page ${page} of ${pages}`, pageWidth - margin, pageHeight - 20, { align: "right" });
+    }
+
+    doc.save(`${baseName(name)}-visualizations.pdf`);
+}

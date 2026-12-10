@@ -52,3 +52,17 @@ export const exportPdfBtn = document.getElementById("exportPdfBtn");
 export const cleanupOperations = document.getElementById("cleanupOperations");
 export const cleanupForm = document.getElementById("cleanupForm");
 export const cleanupHistory = document.getElementById("cleanupHistory");
+
+// Visualizations view
+export const vizEmpty = document.getElementById("vizEmpty");
+export const vizContent = document.getElementById("vizContent");
+export const vizStatus = document.getElementById("vizStatus");
+export const vizChartType = document.getElementById("vizChartType");
+export const vizXAxis = document.getElementById("vizXAxis");
+export const vizAgg = document.getElementById("vizAgg");
+export const vizYAxisField = document.getElementById("vizYAxisField");
+export const vizYAxis = document.getElementById("vizYAxis");
+export const addChartBtn = document.getElementById("addChartBtn");
+export const resetChartsBtn = document.getElementById("resetChartsBtn");
+export const exportChartsPdfBtn = document.getElementById("exportChartsPdfBtn");
+export const vizGrid = document.getElementById("vizGrid");
